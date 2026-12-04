@@ -18,6 +18,6 @@ FROM {{ source('btc','btc') }}
 
 {% if is_incremental() %}
 
-where BLOCK_TIMESTAMP >= (select max(BLOCK_TIMESTAMP) from {{ this }} )
+WHERE BLOCK_TIMESTAMP >= (SELECT MAX(BLOCK_TIMESTAMP) FROM {{ this }} )
 
 {% endif %}
