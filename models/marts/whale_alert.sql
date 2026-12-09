@@ -9,21 +9,11 @@ WITH WHALES AS (
     WHERE output_value > 10
     GROUP BY  output_address
 
-),
-
-LATEST_PRICE AS (
-    SELECT
-        PRICE,
-    FROM {{ ref('btc_usd_max')}}
-    WHERE to_date(replace(snapped_at,' UTC','')) = current_date()
-
 )
 
 SELECT 
     w.output_address,
     w.total_sent,
     w.tx_count,
-    (p.price * w.total_sent) as total_sent_usd
+    {{convert_usd(' w.total_sent')}} AS total_sent_usd
 FROM WHALES w
-CROSS JOIN LATEST_PRICE p
-ORDER BY total_sent DESC
